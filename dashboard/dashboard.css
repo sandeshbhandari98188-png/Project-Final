@@ -1,0 +1,41 @@
+/* Layout shared by all dashboard pages */
+body { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background: var(--blue-dark);
+    color: var(--white);
+}
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.sidebar a { color: var(--white); text-decoration: none; padding: 8px 10px; border-radius: 6px; }
+.sidebar a:hover, .sidebar a[aria-current] { background: var(--blue); }
+
+.content { flex: 1; min-width: 0; padding: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 16px 0; }
+.stats { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.number { font-size: 2rem; font-weight: bold; color: var(--blue); }
+.card h3 { margin-top: 0; overflow-wrap: anywhere; }
+.card p { overflow-wrap: anywhere; }
+.grid .btn, .card form .btn, td .btn, #actions .btn { margin: 4px 4px 0 0; }
+ul.card { padding-left: 40px; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; background: var(--white); }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--blue); color: var(--white); }
+
+summary { font-weight: bold; cursor: pointer; }
+.check { font-weight: normal; }
+.check input { width: auto; }
+
+@media (max-width: 700px) {
+    body { display: block; }
+    .sidebar { width: 100%; }
+    .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+    .content { padding: 16px; }
+}

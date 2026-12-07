@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events | University Clubs</title>
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="events.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content">
+        <h1 id="page-title">Events</h1>
+        <p id="message" class="message" role="alert"></p>
+        <details class="card" id="form-box" hidden>
+            <summary id="form-title">Create an event</summary>
+            <form id="event-form">
+                <input type="hidden" id="event-id">
+                <label for="club">Club</label>
+                <select id="club" required></select>
+                <label for="title">Event name</label>
+                <input type="text" id="title" maxlength="150" required>
+                <label for="description">Description</label>
+                <textarea id="description" maxlength="2000" rows="3" required></textarea>
+                <label for="date">Date and time</label>
+                <input type="datetime-local" id="date" required>
+                <label for="location">Location</label>
+                <input type="text" id="location" maxlength="150" required>
+                <button type="submit" class="btn">Save event</button>
+                <button type="button" class="btn btn-light" id="cancel">Cancel</button>
+            </form>
+        </details>
+
+        <div class="grid" id="events"></div>
+
+        <section id="registrants" hidden>
+            <h2 id="registrants-title"></h2>
+            <div class="table-wrap" id="registrants-table"></div>
+        </section>
+
+        <section id="mine" hidden>
+            <h2>My registrations</h2>
+            <div class="table-wrap" id="mine-table"></div>
+        </section>
+    </main>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="layout.js"></script>
+    <script src="events.js"></script>
+</body>
+</html>

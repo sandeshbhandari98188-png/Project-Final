@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clubs | University Clubs</title>
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="clubs.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content">
+        <h1 id="page-title">Clubs</h1>
+        <p id="message" class="message" role="alert"></p>
+        <label for="search">Search clubs</label>
+        <input type="search" id="search" placeholder="Name or description">
+
+        <details class="card" id="form-box" hidden>
+            <summary id="form-title">Create a club</summary>
+            <form id="club-form">
+                <input type="hidden" id="club-id">
+                <label for="name">Club name</label>
+                <input type="text" id="name" maxlength="100" required>
+                <label for="description">Description</label>
+                <textarea id="description" maxlength="2000" rows="3" required></textarea>
+                <label class="check"><input type="checkbox" id="requires-approval"> New members need approval</label>
+                <button type="submit" class="btn">Save club</button>
+                <button type="button" class="btn btn-light" id="cancel">Cancel</button>
+            </form>
+        </details>
+
+        <div class="grid" id="clubs"></div>
+    </main>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="layout.js"></script>
+    <script src="clubs.js"></script>
+</body>
+</html>

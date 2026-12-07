@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin | University Clubs</title>
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content">
+        <h1 id="page-title">Admin</h1>
+        <p id="message" class="message" role="alert"></p>
+        <div class="grid stats" id="stats"></div>
+        <h2>User accounts</h2>
+        <div class="table-wrap" id="users"></div>
+        <h2>Clubs and memberships</h2>
+        <div class="table-wrap" id="clubs"></div>
+        <h2>Upcoming events</h2>
+        <div class="table-wrap" id="events"></div>
+    </main>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="layout.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

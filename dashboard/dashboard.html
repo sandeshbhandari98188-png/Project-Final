@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | University Clubs</title>
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="message" class="message" role="alert"></p>
+        <div class="grid stats" id="stats"></div>
+
+        <h2>Upcoming events</h2>
+        <div class="grid" id="events"></div>
+
+        <h2>Recent activity</h2>
+        <ul class="card" id="activity"></ul>
+    </main>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="layout.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

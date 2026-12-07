@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Club details | University Clubs</title>
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="club-details.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content">
+        <h1 id="page-title">Club details</h1>
+        <p id="message" class="message" role="alert"></p>
+        <section class="card">
+            <p id="description"></p>
+            <p id="info"></p>
+            <div id="actions"></div>
+        </section>
+
+        <h2>Members</h2>
+        <ul class="card" id="members"></ul>
+
+        <h2>Upcoming events</h2>
+        <div class="grid" id="events"></div>
+    </main>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="layout.js"></script>
+    <script src="club-details.js"></script>
+</body>
+</html>
