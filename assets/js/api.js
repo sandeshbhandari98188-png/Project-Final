@@ -7,12 +7,18 @@ let csrfToken = '';
 
 async function sendRequest(url, options) {
     try {
-        const response = await fetch(API_BASE + url, options);
+        const response = await fetch(API_BASE + url, {
+            method: 'POST'
+        });
+        // const response = await fetch("https://example.org/products.json");
+        console.log(response);
+        // console.log('endpoint:', API_BASE + url, 'options:', options, 'response:', response);
         const result = await response.json();
         result.status = response.status;
         return result;
     } catch (error) {
         // No connection, or PHP did not send valid JSON
+        console.log(error);
         return {
             success: false,
             message: 'Could not reach the server. Please try again.',

@@ -1,0 +1,36 @@
+# Manual Test Cases
+
+## Rules for Recording Results
+- Run each test yourself and record what actually happens in **Actual Result**.
+- Leave **Status** blank until executed; use `Pass` or `Fail` after running.
+- If a test fails, log a GitHub Issue with the `bug` label, fix the issue, commit the fix, and re-test.
+- Assign an owner (`Member 1`, `Member 2`, etc.) so commits show individual testing evidence.
+
+| ID | Req / Story | Category | Description | Steps | Expected Result | Actual Result | Status | Owner |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| TC-01 | US-01 | Normal Use | Register a new student account | Open registration page, enter valid name, email, and strong password, submit. | Account is created, user is redirected or logged in, and record appears in DB. | | | |
+| TC-02 | US-01 | Normal Use | Log in with valid credentials | Open login page, enter registered email and password, submit. | Session starts and user lands on their dashboard/home view. | | | |
+| TC-03 | US-02 | Normal Use | Join an open club | Log in as student, browse clubs, click Join on an active club. | Join request or membership is recorded; club shows under user's clubs/requests. | | | |
+| TC-04 | US-03 | Normal Use | Register for an upcoming event | Log in as student, open an upcoming event, click Register/RSVP. | Registration is saved and shown in user's registered events. | | | |
+| TC-05 | US-04 | Normal Use | Create a new club | Log in as authorized user/admin, open create-club form, enter valid details, submit. | New club is created and appears in club listings. | | | |
+| TC-06 | US-05 | Normal Use | Create a new upcoming event | Log in as club admin/organizer, open create-event form, enter valid future date and details, submit. | New event is created and appears in event listings. | | | |
+| TC-07 | US-06 | Normal Use | Approve a pending join request | Log in as club admin, view pending join requests for own club, click Approve. | Request status changes to approved and student gains membership access. | | | |
+| TC-08 | US-01 | Validation & Error | Submit login with empty fields | Leave email and/or password blank and submit login form. | Form/API rejects submission and shows a clear validation message without crashing. | | | |
+| TC-09 | US-01 | Validation & Error | Submit registration with empty fields | Leave required fields blank and submit registration form. | Submission is blocked with clear field-level or form error messages. | | | |
+| TC-10 | US-01 | Validation & Error | Log in with wrong password | Enter valid email and incorrect password, submit. | Login fails with generic auth error; session is not created. | | | |
+| TC-11 | US-01 | Validation & Error | Register with a weak password | Enter short/weak password (e.g., `123` or `password`) and submit registration. | Validation rejects weak password and explains password requirements. | | | |
+| TC-12 | US-01 | Validation & Error | Register with duplicate email | Register using an email address that already exists in the system. | Registration is rejected with a clear duplicate-email error; no duplicate user created. | | | |
+| TC-13 | US-05 | Validation & Error | Create event with a past date | Fill event form using yesterday's date/time and submit. | Validation rejects past event date and prompts for a future date. | | | |
+| TC-14 | US-04 | Validation & Error | Submit a very long club/user name | Enter an overly long string (e.g., 300+ characters) in the name field and submit. | Input is cleanly validated/truncated or rejected with a clear error (no SQL/PHP error). | | | |
+| TC-15 | US-02 | Duplicates | Join the same club twice | As a student already in/pending for a club, attempt to join that club again. | Duplicate join is blocked or handled idempotently with a clear message; only one record exists. | | | |
+| TC-16 | US-03 | Duplicates | Register for the same event twice | As a student already registered for an event, attempt to register again. | Duplicate registration is blocked with a clear message; only one registration exists. | | | |
+| TC-17 | US-07 | Permissions | Student attempts to open admin page directly | Log in as standard student and navigate directly to `admin.html` (or admin route). | Access is denied or redirected; sensitive admin actions/data are not exposed. | | | |
+| TC-18 | US-07 | Permissions | Student attempts to create a club via API/UI | Log in as standard student and send club-creation request. | Server returns `403` (or equivalent unauthorized error) and no club is created. | | | |
+| TC-19 | US-07 | Permissions | Club admin attempts to edit another admin's club | Log in as Admin A and send update/edit request targeting a club owned by Admin B. | Server blocks edit (`403` forbidden) and Admin B's club remains unchanged. | | | |
+| TC-20 | US-08 | Security | POST request without CSRF token | Send a state-changing POST request (e.g., join club or create event) missing CSRF token. | Request is rejected (e.g., `403` or CSRF error) and state does not change. | | | |
+| TC-21 | US-08 | Security | XSS payload in club name | Enter `<script>alert('xss')</script>` as a club name, save, and view club list/page. | Rendered as harmless plain text; no script alert executes. | | | |
+| TC-22 | US-08 | Security | Browser Back button after logout | Log in, view protected page, log out, then click browser Back button. | Protected user data/actions are not accessible or re-authenticated session is not active. | | | |
+| TC-23 | US-09 | Usability | View key pages at mobile width (375px) | Open home, clubs, and event pages in browser DevTools responsive mode at `375x812`. | Layout adapts cleanly without horizontal overflow; text and buttons remain readable/tappable. | | | |
+| TC-24 | US-09 | Usability | View forms at mobile width (375px) | Open login, registration, and event/club creation forms at `375x812` in DevTools. | Inputs, labels, and submit buttons fit screen cleanly without clipping or overlap. | | | |
+| TC-25 | US-06 | Normal Use | Reject or view join requests cleanly | Log in as club admin and view request queue/actions on a club with requests. | Admin sees accurate request state and controls without layout or API errors. | | | |
+| TC-26 | US-02 | Normal Use | View joined clubs under My Clubs | Log in as student after joining a club and open My Clubs view. | Joined club appears accurately with expected status/details. | | | |
