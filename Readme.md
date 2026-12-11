@@ -10,6 +10,10 @@ A web application for managing university clubs, club memberships, and club even
 - **Event Management & RSVP:** Create upcoming club events and register/RSVP for events with duplicate-registration protection.
 - **Security Controls:** Prepared SQL statements via PDO, CSRF token verification (`X-CSRF-Token`) on state-changing `POST` requests, and safe text output handling.
 
+README.md in the repository: a "Login details for testing" section with the three accounts and the password Password123:
+Student: student1@example.com
+Club Admin: clubadmin@example.com
+Main Admin: admin@example.com
 ## Project Structure
 
 ```text
