@@ -1,0 +1,35 @@
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    background: var(--blue-dark);
+    color: var(--white);
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar a {
+    color: var(--white);
+}
+
+.profile {
+    max-width: 600px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin: 0 0 14px;
+    overflow-wrap: anywhere;
+}
